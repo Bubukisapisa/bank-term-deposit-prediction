@@ -196,22 +196,21 @@ if __name__ == "__main__":
     import matplotlib
     matplotlib.use("Agg")
 
-    df = pd.read_csv("/mnt/user-data/uploads/bank-additional-full.csv", sep=";")
+    df = pd.read_csv("bank-additional-full.csv", sep=";")
 
     MONTH_ORDER = ["jan","feb","mar","apr","may","jun",
                    "jul","aug","sep","oct","nov","dec"]
 
     # Приклад 1 — job, сортування за конверсією (дефолт)
-    plot_conversion(df, col="job",
-                    save_path="/mnt/user-data/outputs/demo_job.png")
+    plot_conversion(df, col="job", save_path="demo_job.png")
 
     # Приклад 2 — month, фіксований порядок місяців
     plot_conversion(df, col="month", order=MONTH_ORDER,
-                    save_path="/mnt/user-data/outputs/demo_month.png")
+                    save_path="demo_month.png")
 
     # Приклад 3 — poutcome, великий шрифт, без CI
     plot_conversion(df, col="poutcome", show_ci=False, figsize=(7, 5),
-                    save_path="/mnt/user-data/outputs/demo_poutcome.png")
+                    save_path="demo_poutcome.png")
 
     # Приклад 4 — всі колонки на одній фігурі (subplot)
     cat_cols = ["job","marital","education","contact","poutcome"]
@@ -221,7 +220,6 @@ if __name__ == "__main__":
         plot_conversion(df, col=col, ax=ax, show_counts=False,
                         title=col, figsize=(6, 5))
     plt.tight_layout()
-    plt.savefig("/mnt/user-data/outputs/demo_all_subplots.png",
-                bbox_inches="tight", dpi=130)
+    plt.savefig("demo_all_subplots.png", bbox_inches="tight", dpi=130)
 
     print("Усі демо збережено.")
